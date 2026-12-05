@@ -583,3 +583,90 @@ h1, h2, .subline, .anchor-line p, .condition p, .pair-line { text-wrap: balance;
   .fx { display: none; }
   .btn, .room-card, .room-card::before { transition: none; }
 }
+
+/* ── Real imagery (only when a room has a photo) ─────────── */
+.hero-photo {
+  position: absolute; inset: 0; z-index: 0; width: 100%; height: 100%;
+  object-fit: cover; object-position: center 40%;
+  opacity: 0; transform: scale(1.06);
+  transition: opacity 2.6s ease-out .1s, transform 24s ease-out .1s;
+}
+.hero-photo.in { opacity: 1; transform: scale(1); }
+.hero-photo.failed { display: none; }
+/* soft dark scrim keeps the headline readable on any photograph */
+.hero:has(.hero-photo.in)::before {
+  content: ''; position: absolute; inset: 0; z-index: 2; pointer-events: none;
+  background:
+    radial-gradient(75% 60% at 50% 46%, rgba(20,24,30,.52), transparent 78%),
+    linear-gradient(to bottom, rgba(20,24,30,.38), rgba(20,24,30,.10) 38%, rgba(20,24,30,.30));
+}
+.hero:has(.hero-photo.in) { --hero-ink: #f3ece0; }
+.hero:has(.hero-photo.in) .glow,
+.hero:has(.hero-photo.in) .shaft { opacity: 0; animation: none; }
+.hero:has(.hero-photo.in) .fx { opacity: .55; }
+.hero:has(.hero-photo.in) h1,
+.hero:has(.hero-photo.in) .subline,
+.hero:has(.hero-photo.in) .when { color: #f6efe3; text-shadow: 0 2px 30px rgba(10,12,16,.55); }
+body.has-photo .site-nav a { color: #f6efe3; text-shadow: 0 1px 18px rgba(10,12,16,.6); }
+
+/* room cards on the home page */
+.card-photo {
+  position: absolute !important; inset: 0; z-index: 0; width: 100%; height: 100%;
+  object-fit: cover; opacity: .34; transition: opacity .6s ease, transform 1.4s ease;
+}
+.room-card:hover .card-photo, .room-card:focus-visible .card-photo { opacity: .5; transform: scale(1.04); }
+.room-card:has(.card-photo)::after {
+  content: ''; position: absolute; inset: 0; z-index: 0;
+  background: linear-gradient(to top, rgba(31,37,45,.88), rgba(31,37,45,.35) 70%);
+}
+.room-card:has(.card-photo) > :not(.card-photo) { z-index: 1; }
+
+/* sound toggle */
+.sound-toggle {
+  position: fixed; right: 18px; bottom: 18px; z-index: 50;
+  display: inline-flex; align-items: center; gap: 10px;
+  padding: 10px 16px 10px 14px; border-radius: 999px; cursor: pointer;
+  background: rgba(27,32,39,.72); color: #efe8dc;
+  border: 1px solid rgba(239,232,220,.22);
+  -webkit-backdrop-filter: blur(8px); backdrop-filter: blur(8px);
+  font-family: var(--serif); font-style: italic; font-size: 17px;
+  opacity: 0; transition: opacity 1.2s ease 2s, background .3s ease;
+}
+.sound-toggle.ready { opacity: 1; }
+.sound-toggle:hover { background: rgba(27,32,39,.9); }
+.sound-toggle:focus-visible { outline: 2px solid var(--sage-light); outline-offset: 3px; }
+.sound-toggle svg { width: 18px; height: 18px; flex: none; }
+.sound-toggle .bars { transform-origin: center; }
+.sound-toggle[aria-pressed="true"] .wave { animation: sndpulse 2.6s ease-in-out infinite; }
+.sound-toggle .off-slash { opacity: 1; }
+.sound-toggle[aria-pressed="true"] .off-slash { opacity: 0; }
+@keyframes sndpulse { 0%,100% { opacity: .5; } 50% { opacity: 1; } }
+@media (max-width: 620px) { .sound-toggle { right: 12px; bottom: 12px; } }
+@media (prefers-reduced-motion: reduce) {
+  .hero-photo { transition: opacity .6s ease; transform: none; }
+  .sound-toggle[aria-pressed="true"] .wave { animation: none; }
+}
+
+/* ── Listen page ─────────────────────────────────────────── */
+.listen-player { max-width: 640px; margin: 0 auto 56px; text-align: center; }
+.listen-player .lp-label { font-style: italic; color: var(--dim); font-size: 20px; margin-bottom: 22px; }
+.listen-player audio { width: 100%; max-width: 560px; height: 54px; border-radius: 999px; color-scheme: dark; }
+.script { max-width: 640px; margin: 0 auto; border-top: 1px solid rgba(160,178,157,.2); padding-top: 22px; }
+.script summary { cursor: pointer; font-style: italic; color: var(--sage-light); font-size: 20px; list-style: none; text-align: center; }
+.script summary::-webkit-details-marker { display: none; }
+.script summary:focus-visible { outline: 2px solid var(--sage-light); outline-offset: 6px; }
+.script[open] summary { margin-bottom: 36px; }
+.script .prose p { line-height: 1.85; }
+.script .prose .breath { text-align: center; color: var(--sage-light); font-size: 28px; margin: 6px 0 30px; opacity: .7; }
+
+/* ── Curated picks ───────────────────────────────────────── */
+.picks h2 { font-size: clamp(22px, 3vw, 30px); font-weight: 400; font-style: italic; line-height: 1.4; margin: 8px 0 30px; max-width: 620px; color: var(--parchment); }
+.picks-list { list-style: none; max-width: 760px; }
+.picks-list li { border-top: 1px solid rgba(160,178,157,.2); }
+.picks-list li:last-child { border-bottom: 1px solid rgba(160,178,157,.2); }
+.picks-list a { display: block; padding: 28px 0; text-decoration: none; transition: padding-left .35s ease; }
+.picks-list a:hover, .picks-list a:focus-visible { padding-left: 10px; }
+.picks-list .t { display: block; font-family: var(--display); font-size: clamp(14px, 1.9vw, 17px); letter-spacing: .06em; color: var(--parchment); line-height: 1.45; margin-bottom: 10px; }
+.picks-list .dek { display: block; font-size: 19px; line-height: 1.7; color: var(--dim); max-width: 640px; }
+.picks-list .go { display: inline-block; margin-top: 12px; font-style: italic; color: var(--sage-light); border-bottom: 1px solid rgba(160,178,157,.4); }
+.picks .fineprint { margin-top: 26px; }
