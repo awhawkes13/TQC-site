@@ -672,3 +672,12 @@ body.has-photo .site-nav a { color: #f6efe3; text-shadow: 0 1px 18px rgba(10,12,
 .picks .fineprint { margin-top: 26px; }
 .hero:has(.hero-photo.in) .anchor,
 .hero:has(.hero-photo.in) .hero-copy p { color: #f6efe3; text-shadow: 0 2px 26px rgba(10,12,16,.6); }
+
+/* ── Room eight: The Affirmed Self (morning mirror, soft brass) ── */
+[data-room="self"] {
+  --hero-a: #efe6dc; --hero-b: #d6c3ae;
+  --hero-ink: #2f3640; --hero-sub: #55483f;
+  --shaft: rgba(255,238,214,.55); --mote: rgba(255,244,226,.95);
+  --glow-core: rgba(255,226,190,.5); --glow-at: 30% 0%;
+  --tint: #b69470; --wash: rgba(182,148,112,.17);
+}

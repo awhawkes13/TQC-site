@@ -1,6 +1,6 @@
 # The Quiet Collective
 
-> Tools, rituals, and environments for the mind that never stops. A curated site organised as seven rooms, plus a weekly letter and an owned product, The Ben.
+> Tools, rituals, and environments for the mind that never stops. A curated site organised as eight rooms, plus a weekly letter and an owned product, The Ben.
 
 ## Rooms
 
@@ -11,6 +11,7 @@
 - [The Recharging Bath](https://thequietcollectiveco.com/the-recharging-bath): For the one who needs the world to stop for twenty minutes.
 - [The Intentional Rest](https://thequietcollectiveco.com/the-intentional-rest): For the one who forgot that rest is also work.
 - [The Thoughtful Walk](https://thequietcollectiveco.com/the-thoughtful-walk): For the one who thinks better when they're moving.
+- [The Affirmed Self](https://thequietcollectiveco.com/the-affirmed-self): For the one who wants to be at home in their own face.
 
 ## Product
 
