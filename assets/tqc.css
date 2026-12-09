@@ -686,3 +686,4 @@ body.has-photo .site-nav a { color: #f6efe3; text-shadow: 0 1px 18px rgba(10,12,
 .letter-rule { border: 0; height: 1px; margin: 52px 0 0; background: linear-gradient(to right, transparent, var(--tint), transparent); opacity: .55; }
 .letter-rule + .letter-door { margin-top: 36px; }
 .letter-sign { margin-top: 30px; font-style: italic; color: var(--sage-light); font-size: 22px; }
+li{scroll-margin-top:90px}
