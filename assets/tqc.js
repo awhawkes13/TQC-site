@@ -168,10 +168,4 @@
 
   if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', init);
   else init();
-
-  /* Site search lives in its own file; load it on every page. */
-  var ss = document.createElement('script');
-  ss.src = '/assets/search.js';
-  ss.defer = true;
-  document.head.appendChild(ss);
 })();
